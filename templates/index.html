@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container page-transition">
+  <div class="blob blob-coral" style="width: 300px; height: 300px; top: -80px; right: -80px;"></div>
+  <div class="blob blob-butter" style="width: 280px; height: 280px; top: 30%; left: -100px;"></div>
+  <div class="blob blob-mint" style="width: 240px; height: 240px; bottom: 80px; right: 40px;"></div>
+
+  <div class="content">
+    <div class="hero">
+      <div class="hero-icon animate-bounce-soft">🪞</div>
+      <h1>你和它的关系<br>还好吗？</h1>
+      <p>一个轻松、非评判的小测试，<br>帮你看见自己和某些习惯的距离。</p>
+    </div>
+
+    <div style="flex: 1;">
+      <p style="text-align: center; font-size: 13px; font-weight: 600; color: var(--ink-400); margin-bottom: 16px;">选择你想测一测的内容</p>
+      <div class="medium-grid">
+        {% for medium in media_list %}
+        <a href="/quiz/{{ medium.id }}" class="medium-card">
+          <div class="overlay" style="background: linear-gradient(135deg, {% if medium.id == 'short-video' %}var(--coral-50), var(--butter-50){% elif medium.id == 'game' %}var(--mint-50), var(--cream){% elif medium.id == 'alcohol-tobacco' %}var(--butter-50), var(--coral-50){% else %}var(--mint-100), var(--butter-50){% endif %});"></div>
+          <div class="inner">
+            <div class="emoji">{{ medium.emoji }}</div>
+            <h3>{{ medium.title }}</h3>
+            <p>{{ medium.subtitle }}</p>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <p class="disclaimer" style="margin-bottom: 8px;">{{ disclaimer }}</p>
+      <p style="font-size: 11px; color: var(--ink-300);">基于 DSM-5 网络游戏障碍诊断标准改编</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

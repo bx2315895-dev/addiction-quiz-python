@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}数据看板 · 习惯自测{% endblock %}
+
+{% block content %}
+<div class="container page-transition">
+  <div class="content">
+    <div class="admin-header">
+      <h1>测试数据看板</h1>
+      <p>最近 200 条测试结果</p>
+    </div>
+
+    {% set total = rows | length %}
+    {% set labels = {} %}
+    {% for row in rows %}
+      {% set _ = labels.update({row.result_label: labels.get(row.result_label, 0) + 1}) %}
+    {% endfor %}
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="number">{{ total }}</div>
+        <div class="label">总提交数</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">{{ rows[0].created_at[:10] if rows else '-' }}</div>
+        <div class="label">最新提交日期</div>
+      </div>
+    </div>
+
+    {% if labels %}
+    <div class="info-card" style="margin-bottom: 24px;">
+      <h3>结果分布</h3>
+      <div style="margin-top: 12px;">
+        {% for label, count in labels.items() %}
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--ink-100);">
+          <span style="font-size: 14px; color: var(--ink-700);">{{ label }}</span>
+          <span style="font-weight: 700; color: var(--coral-500);">{{ count }} 人</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th>时间</th>
+          <th>类型</th>
+          <th>总分</th>
+          <th>结果</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{{ row.created_at[:16] if row.created_at else '-' }}</td>
+          <td>{{ row.medium }}</td>
+          <td>{{ row.total_score }}</td>
+          <td>{{ row.result_label }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div style="text-align: center; margin-top: 24px;">
+      <a href="/" class="btn-secondary" style="display: inline-block; width: auto; padding: 12px 32px;">返回首页</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

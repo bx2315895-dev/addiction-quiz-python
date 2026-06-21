@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ medium.title }}自测 · 习惯自测{% endblock %}
+
+{% block content %}
+<div class="container page-transition theme-{{ 'coral' if medium.id == 'short-video' else 'mint' if medium.id == 'game' else 'butter' if medium.id == 'alcohol-tobacco' else 'mint' }}">
+  <div class="blob blob-coral" style="width: 280px; height: 280px; top: -60px; right: -60px;"></div>
+  <div class="blob blob-butter" style="width: 240px; height: 240px; top: 35%; left: -80px;"></div>
+
+  <div class="content">
+    <div class="quiz-header">
+      <a href="/" class="back-btn" aria-label="返回">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </a>
+      <span class="quiz-title">{{ medium.title }}自测</span>
+      <div style="width: 40px;"></div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-label">
+        <span id="progress-text">问题 1 / {{ questions|length }}</span>
+        <span id="progress-percent">11%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 11%;"></div>
+      </div>
+    </div>
+
+    <div class="question-section">
+      <span class="question-badge" id="question-badge">问题 1</span>
+      <h2 class="question-text animate-slide-up" id="question-text">{{ questions[0].text }}</h2>
+
+      <div class="options" id="options">
+        {% for label in option_labels %}
+        <button class="option-btn" data-value="{{ option_values[loop.index0] }}" data-index="{{ loop.index0 }}">
+          <span>{{ label }}</span>
+          <span class="option-indicator">
+            <svg viewBox="0 0 20 20" style="display: none;">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+          </span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <p class="quiz-footer">凭直觉选择最符合你最近 12 个月状态的答案</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.QUESTIONS = {{ questions | tojson }};
+  window.MEDIUM_ID = {{ medium.id | tojson }};
+  window.OPTION_LABELS = {{ option_labels | tojson }};
+  window.OPTION_VALUES = {{ option_values | tojson }};
+</script>
+<script src="{{ url_for('static', filename='quiz.js') }}"></script>
+{% endblock %}

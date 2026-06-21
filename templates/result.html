@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}测出你是{{ result.profile.label }} · 习惯自测{% endblock %}
+
+{% block content %}
+<div class="container page-transition theme-{{ result.profile.color_theme }}">
+  <div class="blob blob-coral" style="width: 260px; height: 260px; top: -50px; right: -50px; opacity: 0.3;"></div>
+  <div class="blob blob-butter" style="width: 220px; height: 220px; bottom: 60px; left: -60px; opacity: 0.3;"></div>
+
+  <div class="content" style="padding-top: 32px;">
+    <div class="loading-overlay hidden" id="submit-status">正在保存结果...</div>
+
+    <div class="result-hero">
+      <div class="result-emoji">{{ result.profile.emoji }}</div>
+      <div class="result-type">{{ result.medium.title }} · 你的类型是</div>
+      <h1 class="result-label">{{ result.profile.label }}</h1>
+      <div class="result-mascot">· {{ result.profile.mascot }} ·</div>
+      <p class="result-tagline">{{ result.profile.tagline }}</p>
+    </div>
+
+    <div class="score-card">
+      <div class="score-row">
+        <div class="score-label">
+          <span>总得分</span>
+          <span class="score-value">{{ result.total_score }} / {{ result.max_score }}</span>
+        </div>
+        <div class="score-track">
+          <div class="score-fill" style="width: {{ (result.total_score / result.max_score * 100) }}%;"></div>
+        </div>
+      </div>
+      <div class="score-row">
+        <div class="score-label">
+          <span>符合较高程度的表现</span>
+          <span class="score-value">{{ result.high_items_count }} / 9 项</span>
+        </div>
+        <div class="score-track">
+          <div class="score-fill" style="width: {{ (result.high_items_count / 9 * 100) }}%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>这意味着什么？</h3>
+      <p>{{ result.profile.description }}</p>
+    </div>
+
+    <div class="fact-card">
+      <p>{{ result.profile.fact }}</p>
+    </div>
+
+    <div class="info-card">
+      <h3>一个小建议</h3>
+      <p>{{ result.profile.suggestion }}</p>
+    </div>
+
+    <div class="action-btns">
+      <button class="btn-primary" id="share-btn">分享给朋友</button>
+      <a href="/" class="btn-secondary" style="text-align: center;">再测一次</a>
+    </div>
+
+    <p class="disclaimer">{{ disclaimer }}</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.RESULT_DATA = {
+    medium: {{ result.medium.id | tojson }},
+    scores: {{ result.scores | tojson }},
+    totalScore: {{ result.total_score }},
+    highItemsCount: {{ result.high_items_count }},
+    resultLabel: {{ result.profile.label | tojson }},
+    profile: {{ result.profile | tojson }}
+  };
+</script>
+<script src="{{ url_for('static', filename='result.js') }}"></script>
+{% endblock %}
