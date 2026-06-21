@@ -688,3 +688,60 @@ button {
   font-size: 14px;
   z-index: 200;
 }
+
+/* Share modal */
+.share-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 20px;
+}
+
+.share-modal-content {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.3);
+}
+
+.share-modal-content h3 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  color: var(--ink-800);
+}
+
+.share-modal-content textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid var(--ink-200);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: none;
+  margin-bottom: 16px;
+  font-family: inherit;
+  color: var(--ink-700);
+  background: var(--ink-50);
+}
+
+.share-modal-content .btn-primary,
+.share-modal-content .btn-secondary {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.share-modal-content .btn-secondary {
+  background: var(--ink-100);
+  color: var(--ink-700);
+}
